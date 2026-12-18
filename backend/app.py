@@ -1,4 +1,4 @@
-import os
+﻿import os
 import sqlite3
 from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
@@ -223,8 +223,7 @@ def add_cors_headers(response):
 # ================= FRONTEND STATIC FILE ROUTES =================
 @app.route("/")
 def serve_homepage():
-    return send_from_directory(BASE_DIR, "
-
+    return send_from_directory(BASE_DIR, "index.html")
 
 @app.route("/style.css")
 def serve_css():
@@ -424,3 +423,4 @@ def delete_booking(booking_id):
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=True, use_reloader=False)
+
